@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>I Love You Santosh 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(to bottom, #0f0f0f, #1a1a1a);
+      overflow: hidden;
+      font-family: 'Lucida Handwriting', cursive;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    h1 {
+      font-size: 3.5em;
+      background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, violet);
+      background-size: 500%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 2s infinite alternate, gradientShift 8s infinite linear;
+      text-align: center;
+      z-index: 10;
+    }
+
+    @keyframes glow {
+      0% { text-shadow: 0 0 10px #ff0080; }
+      100% { text-shadow: 0 0 20px #00ffff; }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0%; }
+      100% { background-position: 100%; }
+    }
+
+    .heart, .letterA {
+      position: absolute;
+      font-size: 2rem;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .heart {
+      color: red;
+      animation: floatHeart linear infinite;
+    }
+
+    .letterA {
+      color: #ff4da6;
+      font-weight: bold;
+      animation: fallLetterA linear infinite;
+    }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-150vh); opacity: 0; }
+    }
+
+    @keyframes fallLetterA {
+      0% { transform: translateY(-100px); opacity: 0; }
+      100% { transform: translateY(110vh); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+<h1>I LOVE YOU MOM FOREVER💖</h1>
+
+  <!-- Background Music (Optional) -->
+  <audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Falling Hearts -->
+  <script>
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+  <!-- Falling 'A's -->
+  <script>
+    function createLetterA() {
+      const a = document.createElement('div');
+      a.classList.add('letterA');
+      a.innerText = 'A';
+      a.style.left = Math.random() * 100 + 'vw';
+      a.style.fontSize = (16 + Math.random() * 24) + 'px';
+      a.style.animationDuration = (3 + Math.random() * 4) + 's';
+      document.body.appendChild(a);
+
+      setTimeout(() => {
+        a.remove();
+      }, 8000);
+    }
+
+    setInterval(createLetterA, 200);
+  </script>
+
+</body>
+</html>

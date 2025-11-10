@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HotelBite - Order Food Online</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff;
+      color: #333;
+    }
+
+    h1, h2 { margin-bottom: 1rem; }
+
+    button {
+      padding: 0.6rem 1.2rem;
+      border: none;
+      background: #ff4c4c;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    input, select {
+      padding: 0.6rem;
+      margin: 0.5rem 0;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    header {
+      background: #222;
+      color: white;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .menu-icon {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    #loginPage {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f0f0f0;
+    }
+
+    .login-box {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .hero {
+      background: url('https://via.placeholder.com/1200x500') no-repeat center/cover;
+      padding: 6rem 2rem;
+      text-align: center;
+      color: white;
+    }
+
+    .menu {
+      padding: 3rem 2rem;
+      background: #f9f9f9;
+      text-align: center;
+    }
+
+    .menu-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .menu-item {
+      background: white;
+      padding: 1rem;
+      border-radius: 10px;
+      width: 250px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .menu-item img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .order-section {
+      padding: 2rem;
+      background: #fff3cd;
+      text-align: center;
+    }
+
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #333;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .menu-icon {
+        display: block;
+      }
+
+      .menu-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Login Page -->
+  <div id="loginPage">
+    <div class="login-box">
+      <h2>Login to HotelBite</h2>
+      <input type="text" id="username" placeholder="Username" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button onclick="login()">Login</button>
+    </div>
+  </div>
+
+  <!-- Main Website -->
+  <div id="mainSite" style="display: none;">
+    <header>
+      <nav class="navbar">
+        <div class="logo">HotelBite</div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#order">Order</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="menu-icon" onclick="toggleMenu()">☰</div>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <h1>Delicious Food, Delivered Fast</h1>
+      <p>Order your favorite meals with one click!</p>
+      <button onclick="scrollToMenu()">View Menu</button>
+    </section>
+
+    <section class="menu" id="menu">
+      <h2>Our Menu</h2>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <img src="https://via.placeholder.com/150" alt="Pizza">
+          <h3>Margherita Pizza</h3>
+          <p>₹299</p>
+          <button onclick="openOrder('Margherita Pizza', 299)">Order</button>
+        </div>
+        <div class="menu-item">
+          <img src="https://via.placeholder.com/150" alt="Burger">
+          <h3>Veg Burger</h3>
+          <p>₹149</p>
+          <button onclick="openOrder('Veg Burger', 149)">Order</button>
+        </div>
+        <div class="menu-item">
+          <img src="https://via.placeholder.com/150" alt="Biryani">
+          <h3>Chicken Biryani</h3>
+          <p>₹249</p>
+          <button onclick="openOrder('Chicken Biryani', 249)">Order</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="order-section" id="order">
+      <h2>Place Your Order</h2>
+      <div id="orderDetails"></div>
+    </section>
+
+    <footer id="contact">
+      <p>Contact us: +91 9876543210 | hotelbite@email.com</p>
+      <p>&copy; 2025 HotelBite</p>
+    </footer>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const navLinks = document.getElementById("navLinks");
+      navLinks.classList.toggle("show");
+    }
+
+    function scrollToMenu() {
+      document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openOrder(itemName, price) {
+      const orderSection = document.getElementById("orderDetails");
+      orderSection.innerHTML = `
+        <h3>You're ordering: ${itemName}</h3>
+        <p>Price: ₹${price}</p>
+        <form id="orderForm" onsubmit="submitOrder(event)">
+          <input type="text" placeholder="Your Name" required />
+          <input type="text" placeholder="Address" required />
+          <input type="tel" placeholder="Phone Number" required />
+
+          <h4>Select Payment Method:</h4>
+          <select id="paymentMethod" onchange="enableConfirm()">
+            <option value="">-- Choose Option --</option>
+            <option value="credit">Credit Card</option>
+            <option value="debit">Debit Card</option>
+            <option value="netbanking">Net Banking</option>
+          </select>
+
+          <div id="confirmButtonContainer" style="display:none;">
+            <button type="submit">Confirm Order</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function enableConfirm() {
+      const payment = document.getElementById("paymentMethod").value;
+      const confirmBtn = document.getElementById("confirmButtonContainer");
+      confirmBtn.style.display = payment ? "block" : "none";
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      alert("Order placed successfully! Payment done.");
+      document.getElementById("orderDetails").innerHTML = "";
+    }
+
+    function login() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+
+      if (user === "admin" && pass === "1234") {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("mainSite").style.display = "block";
+      } else {
+        alert("Invalid credentials. Use admin / 1234");
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>I Love You 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle, #0d0d0d, #1a1a1a);
+      overflow: hidden;
+      height: 100vh;
+      font-family: 'Lucida Handwriting', cursive;
+    }
+
+    h1 {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3.5em;
+      font-weight: bold;
+      background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, violet);
+      background-size: 400%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientMove 5s infinite linear, blink 1s infinite alternate;
+      z-index: 2;
+      text-align: center;
+    }
+
+    @keyframes blink {
+      0% { opacity: 1; }
+      100% { opacity: 0.8; }
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0%; }
+      100% { background-position: 100%; }
+    }
+
+    .heart {
+      position: absolute;
+      color: red;
+      font-size: 3rem;
+      animation: float 6s infinite ease-in-out;
+      user-select: none;
+    }
+
+    .heart::after {
+      content: 'K';
+      position: absolute;
+      top: 25%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-300px) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .heart:nth-child(2) { left: 10%; animation-delay: 0s; }
+    .heart:nth-child(3) { left: 30%; animation-delay: 1s; }
+    .heart:nth-child(4) { left: 50%; animation-delay: 2s; }
+    .heart:nth-child(5) { left: 70%; animation-delay: 3s; }
+    .heart:nth-child(6) { left: 90%; animation-delay: 1.5s; }
+
+    .letter-a {
+      position: absolute;
+      top: -5%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      color: #ff3399;
+      animation: fall 5s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      0% { top: -5%; opacity: 1; }
+      100% { top: 110%; opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Hearts with 'K' -->
+  <div class="heart">❤️</div>
+  <div class="heart">❤️</div>
+  <div class="heart">❤️</div>
+  <div class="heart">❤️</div>
+  <div class="heart">❤️</div>
+
+  <!-- Center Text -->
+  <h1>I LOVE YOU MOM FOREVER 💖</h1>
+
+  <!-- Falling A's -->
+  <script>
+    function createFallingA() {
+      const a = document.createElement('div');
+      a.classList.add('letter-a');
+      a.textContent = 'A';
+      a.style.left = `${50 + Math.random() * 10 - 5}%`;
+      document.body.appendChild(a);
+      setTimeout(() => a.remove(), 6000);
+    }
+
+    setInterval(createFallingA, 300);
+  </script>
+</body>
+</html>

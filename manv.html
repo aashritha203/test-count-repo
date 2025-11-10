@@ -1,0 +1,74 @@
+<!-- public/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Amazon Clone</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial; background: #f2f2f2; margin: 0; }
+    .navbar { background: #131921; color: #fff; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 24px; font-weight: bold; color: #febd69; }
+    .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; padding: 20px; background: #fff; }
+    .card { background: #fff; padding: 10px; border: 1px solid #ccc; text-align: center; border-radius: 8px; }
+    .card img { width: 100%; max-height: 150px; object-fit: contain; }
+    .card button { background: #ffd814; border: none; padding: 8px; margin-top: 10px; cursor: pointer; width: 100%; font-weight: bold; border-radius: 4px; }
+    .footer { background: #131921; color: white; text-align: center; padding: 15px 0; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="logo">Amazon Clone</div>
+    <div><button onclick="viewCart()">🛒 View Cart</button></div>
+  </div>
+
+  <div class="products" id="product-list"></div>
+
+  <div class="footer">
+    <p>&copy; 2025 Amazon Clone. All rights reserved.</p>
+  </div>
+
+  <script>
+    async function fetchProducts() {
+      const res = await fetch('/api/products');
+      const products = await res.json();
+      const list = document.getElementById("product-list");
+      list.innerHTML = "";
+      products.forEach(p => {
+        list.innerHTML += `
+          <div class="card">
+            <img src="${p.image}" />
+            <h3>${p.name}</h3>
+            <p>⭐ ${p.rating} | ₹${p.price}</p>
+            <button onclick="addToCart('${p.name}')">Add to Cart</button>
+          </div>`;
+      });
+    }
+
+    async function addToCart(name) {
+      const res = await fetch('/api/cart', {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name })
+      });
+      const data = await res.json();
+      alert(data.message);
+    }
+
+    async function viewCart() {
+      const res = await fetch('/api/cart');
+      const cartItems = await res.json();
+      let msg = "🛒 Your Cart:\n\n";
+      cartItems.forEach(i => {
+        msg += `${i.name} - ₹${i.price}\n`;
+      });
+      alert(msg);
+    }
+
+    fetchProducts();
+  </script>
+
+</body>
+</html>

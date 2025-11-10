@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Page</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+    }
+
+    nav {
+      background: #111;
+      color: white;
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+
+    .menu {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .menu a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #222;
+      min-width: 150px;
+      right: 0;
+      z-index: 1;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .dropdown-content a {
+      color: #fff;
+      padding: 10px 15px;
+      display: block;
+      text-decoration: none;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #333;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: calc(100vh - 60px);
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .card {
+      display: flex;
+      width: 900px;
+      height: 550px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: white;
+    }
+
+    .left {
+      width: 50%;
+    }
+
+    .left img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .right {
+      width: 50%;
+      background-color:rgb(189, 179, 142);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .right h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .right p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    .google-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: white;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 16px;
+      transition: 0.3s ease;
+    }
+
+    .google-btn:hover {
+      background-color: #f0f0f0;
+    }
+
+    .google-btn img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .terms {
+      margin-top: 40px;
+      font-size: 12px;
+      color: #777;
+      text-align: center;
+      max-width: 300px;
+    }
+
+    .terms a {
+      color: #555;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">unitex</div>
+  <div class="menu">
+    <a href="#">Home</a>
+    <a href="#">Events</a>
+    <a href="#">Communities</a>
+    <a href="#">Join Us</a>
+    <div class="dropdown">
+      <a href="#">More ⌄</a>
+      <div class="dropdown-content">
+        <a href="#">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="card">
+    <div class="left">
+      <img src="https://publishdrive.com/media/posts/745/promoting-your-books-to-book-clubs.png" alt="Left Image">
+    </div>
+    <div class="right">
+      <h2>Welcome Back</h2>
+      <p>Sign in to continue your journey</p>
+      <div class="google-btn">
+        <img src="https://static.vecteezy.com/system/resources/previews/011/598/471/original/google-logo-icon-illustration-free-vector.jpg" alt="Google icon">
+        <span>Sign Up with Google</span>
+      </div>
+      <p class="terms">
+        By signing in, you agree to our Terms of Service and Privacy Policy</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

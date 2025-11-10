@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentication Pages</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header {
+      text-align: center;
+      padding: 20px;
+      font-size: 1.5em;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .form {
+      padding: 20px;
+    }
+
+    .form input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 1em;
+    }
+
+    .form button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background: linear-gradient(45deg, #ff6a00, #ee0979);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s ease;
+    }
+
+    .form button::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 200%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: skewX(-45deg);
+      transition: left 0.5s;
+    }
+
+    .form button:hover::before {
+      left: 100%;
+    }
+
+    .form button:hover {
+      background: linear-gradient(45deg, #ee0979, #ff6a00);
+    }
+
+    .form a {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+      color: lightblue;
+      text-decoration: none;
+    }
+
+    .form a:hover {
+      text-decoration: underline;
+    }
+
+    .profile-photo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .profile-photo input {
+      display: none;
+    }
+
+    .profile-photo label {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">Sign Up</div>
+    <div class="form">
+      <input type="text" placeholder="Name" required>
+      <input type="email" placeholder="Email" required>
+      <input type="password" placeholder="Password" required>
+      <input type="text" placeholder="Mobile Number" required>
+      <div class="profile-photo">
+        <label for="profile">Upload Profile Photo</label>
+        <input type="file" id="profile" accept="image/*">
+      </div>
+      <button>Sign Up</button>
+      <a href="#">Already have an account? Login</a>
+    </div>
+  </div>
+  <div id="login" class="section hidden">
+    <div class="header">Login</div>
+    <div class="form">
+      <input type="email" placeholder="Email" required>
+      <input type="password" placeholder="Password" required>
+      <button onclick="showLogout()">Login</button>
+      <a href="#" onclick="showSignUp()">Don't have an account? Sign Up</a>
+    </div>
+  </div>
+
+  <div id="logout" class="section hidden">
+    <div class="header">Logout</div>
+    <div class="form">
+      <p>Are you sure you want to logout?</p>
+      <button onclick="showLogin()">Logout</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showSignUp() {
+    document.getElementById('sign-up').classList.remove('hidden');
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('logout').classList.add('hidden');
+  }
+
+  function showLogin() {
+    document.getElementById('sign-up').classList.add('hidden');
+    document.getElementById('login').classList.remove('hidden');
+    document.getElementById('logout').classList.add('hidden');
+  }
+
+  function showLogout() {
+    document.getElementById('sign-up').classList.add('hidden');
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('logout').classList.remove('hidden');
+  }
+</script>
+</body>
+</html>
+

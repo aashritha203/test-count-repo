@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lionel Messi - The G.O.A.T</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-image:url("https://static.vecteezy.com/system/resources/previews/035/758/719/non_2x/ai-generated-football-stadium-at-night-with-green-field-and-lights-3d-rendering-american-football-stadium-in-lights-and-flashes-ai-generated-free-photo.jpg");
+      color: #ffffff;
+      background-size: cover;
+      height:100vh;
+    }
+
+    nav {
+      background-color: #1c1c1c;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #00d8ff;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #00d8ff;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 80px 40px;
+      background: linear-gradient(135deg, #101010, #1a1a1a);
+    }
+
+    .hero-text {
+      max-width: 600px;
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+      color: #00d8ff;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      margin-top: 20px;
+      color: #ccc;
+    }
+
+    .hero-text .btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 30px;
+      background-color: #00d8ff;
+      color: #000;
+      font-weight: bold;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .hero-text .btn:hover {
+      background-color: #00aacc;
+    }
+
+    .hero-img img {
+      width: 400px;
+      border-radius: 20px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .achievements, .about, .footer {
+      padding: 60px 40px;
+      background-color: #141414;
+    }
+
+    .achievements h2, .about h2 {
+      text-align: center;
+      font-size: 36px;
+      color: #00d8ff;
+      margin-bottom: 30px;
+    }
+
+    .achievements .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .achievement-card {
+      background-color: #1e1e1e;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .achievement-card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .achievement-card h3 {
+      color: #f5c518;
+      margin-bottom: 10px;
+    }
+
+    .achievement-card p {
+      color: #ccc;
+    }
+
+    .about p {
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+      font-size: 18px;
+      color: #ccc;
+    }
+
+    .footer {
+      background-color: #0a0a0a;
+      text-align: center;
+      font-size: 14px;
+      color: #777;
+    }
+
+    .footer a {
+      color: #00d8ff;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Messi10</div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Lionel Messi</h1>
+      <p>The magician of football. 8x Ballon d'Or winner, World Champion, and the greatest player to ever grace the field.</p>
+      <a href="#achievements" class="btn">Explore Legacy</a>
+    </div>
+    <div class="hero-img">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.6wV_jyMogSkPxyVnHdi6HAHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Lionel Messi">
+    </div>
+  </section>
+
+  <section class="achievements" id="achievements">
+    <h2>Career Highlights</h2>
+    <div class="grid">
+      <div class="achievement-card">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.FXHc9sQgJwYB7mMOx-dF7AHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Ballon d'Or">
+        <h3>8x Ballon d'Or</h3>
+        <p>Record-breaking wins showcasing unmatched excellence in football.</p>
+      </div>
+      <div class="achievement-card">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.tvj6bEqr4FX8DnDwZX4UiwHaFj?rs=1&pid=ImgDetMain&o=7&rm=3" alt="World Cup 2022">
+        <h3>FIFA World Cup 2022</h3>
+        <p>Led Argentina to glory, cementing his legacy as the GOAT.</p>
+      </div>
+      <div class="achievement-card">
+        <img src="https://e.rpp-noticias.io/xlarge/2021/07/10/094609_1118613.jpg" alt="Copa America">
+        <h3>Copa América 2021</h3>
+        <p>Finally lifted the continental trophy, silencing all doubts.</p>
+      </div>
+      <div class="achievement-card">
+        <img src="https://c8.alamy.com/compfr/b7xfy9/lionel-messi-arg-23-aout-2008-jeux-olympiques-de-beijing-2008-de-football-lionel-messi-celebre-remportant-une-medaille-d-or-lors-de-la-ceremonie-de-remise-des-medailles-a-mens-foot-national-stadium-d-oiseaux-nichent-a-beijing-chine-photo-de-daiju-kitamura-aflo-sport-1045-b7xfy9.jpg" alt="Olympic Gold">
+        <h3>Olympic Gold 2008</h3>
+        <p>A key part of Argentina’s win in the Beijing Olympics.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>About Messi</h2>
+    <p>
+      Lionel Andrés Messi, also known as Leo Messi, is an Argentine professional footballer widely regarded as the greatest of all time. Born in Rosario, Argentina, he rose to fame through FC Barcelona and now continues to mesmerize the world with his playmaking at Inter Miami and Argentina's national team.
+    </p>
+  </section>
+
+  <footer class="footer" id="contact">
+    <p>Follow Messi:
+      <a href="#">Instagram</a> |
+      <a href="#">Twitter</a> |
+      <a href="#">Facebook</a>
+    </p>
+    <p>&copy; 2025 Messi10 Fan Page. Built with ❤️ for the G.O.A.T</p>
+  </footer>
+</body>
+</html>

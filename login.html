@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Page</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f4f4f4;
+    }
+
+    .container {
+      display: flex;
+      width: 900px;
+      height: 550px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: white;
+    }
+
+    .left {
+      width: 50%;
+    }
+
+    .left img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .right {
+      width: 50%;
+      background-color:#555;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      color:white;
+      background-size:cover;
+    }
+
+    .right h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .right p {
+      font-size: 14px;
+      color:white;
+      margin-bottom: 30px;
+    }
+
+    .google-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: white;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 16px;
+      transition: 0.3s ease;
+    }
+
+    .google-btn:hover {
+      background-color: #f0f0f0;
+    }
+
+    .google-btn img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .terms {
+      margin-top: 40px;
+      font-size: 12px;
+      color: #777;
+      text-align: center;
+      max-width: 300px;
+    }
+
+    .terms a {
+      color: #555;
+      text-decoration: underline;
+    }
+    .go{
+      color:red;
+    }
+    
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="left">
+    <img src="https://publishdrive.com/media/posts/745/promoting-your-books-to-book-clubs.png" alt="Left Image">
+  </div>
+  <div class="right">
+    <h2>Welcome Back</h2>
+    <p class>Sign in to continue your journey</p>
+    <div class="google-btn">
+      <img src="https://static.vecteezy.com/system/resources/previews/011/598/471/original/google-logo-icon-illustration-free-vector.jpg" alt="Google icon">
+      <span class="go">Sign Up with Google</span>
+    </div>
+    <p class="terms">
+      By signing in, you agree to our Terms of Service and Privacy Policy</a>
+    </p>
+  </div>
+</div>
+
+</body>
+</html>

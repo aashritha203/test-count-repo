@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Driving Game</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #333;
+        }
+        #game-container {
+            position: relative;
+            width: 400px;
+            height: 600px;
+            background-color: black;
+            overflow: hidden;
+            border: 3px solid white;
+        }
+        .car {
+            position: absolute;
+            bottom: 20px;
+            left: 175px;
+            width: 50px;
+            height: 100px;
+            background-color: red;
+        }
+        .obstacle {
+            position: absolute;
+            width: 50px;
+            height: 100px;
+            background-color: blue;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <div class="car" id="car"></div>
+    </div>
+    
+    <script>
+        const gameContainer = document.getElementById("game-container");
+        const car = document.getElementById("car");
+        let carPosition = 175;
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowLeft" && carPosition > 0) {
+                carPosition -= 25;
+            } else if (event.key === "ArrowRight" && carPosition < 350) {
+                carPosition += 25;
+            }
+            car.style.left = carPosition + "px";
+        });
+
+        function createObstacle() {
+            const obstacle = document.createElement("div");
+            obstacle.classList.add("obstacle");
+            obstacle.style.left = Math.floor(Math.random() * 350) + "px";
+            obstacle.style.top = "0px";
+            gameContainer.appendChild(obstacle);
+
+            let obstacleInterval = setInterval(() => {
+                let obstacleTop = parseInt(obstacle.style.top);
+                if (obstacleTop >= 600) {
+                    clearInterval(obstacleInterval);
+                    obstacle.remove();
+                } else {
+                    obstacle.style.top = obstacleTop + 5 + "px";
+                }
+            }, 30);
+        }
+
+        setInterval(createObstacle, 2000);
+    </script>
+</body>
+</html>

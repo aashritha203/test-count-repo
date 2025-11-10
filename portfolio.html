@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bangaaram's Dev Portfolio</title>
+
+  <!-- Font Awesome & AOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <style>
+    :root {
+      --bg: #000;
+      --text: #fff;
+      --primary: #00ffff;
+      --gradient: linear-gradient(90deg, #ff00cc, #3333ff, #00ffcc, #ffcc00);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color:var(--bg);
+      color: var(--text);
+      font-family:"Lobster";
+      font-size:25px;
+      
+
+    }
+
+    nav {
+      background-color:black;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      border-bottom: 1px solid #333;
+      
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: animateGradient 8s linear infinite;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    nav ul li a {
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.5rem;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      background: #222;
+      border-radius: 5px;
+    }
+
+    .hero {
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+
+    h1, h2 {
+      font-size: 3rem;
+      background: var(--gradient);
+      background-size: 400%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: animateGradient 5s infinite;
+    }
+
+    @keyframes animateGradient {
+      0% { background-position: 0% }
+      100% { background-position: 100% }
+    }
+
+    .typing {
+      color: #00ffff;
+      font-size: 1.5rem;
+      margin-top: 1rem;
+      min-height: 2rem;
+    }
+
+    .btn {
+      background-color: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      padding: 0.7rem 1.4rem;
+      margin-top: 1.5rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background-color: var(--primary);
+      color: #000;
+      box-shadow: 0 0 15px var(--primary);
+    }
+
+    .section {
+      padding: 4rem 2rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .card {
+      background-color: #111;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      border: 1px solid #333;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+      border-color: #888;
+    }
+
+    .icons {
+      font-size: 1.5rem;
+      margin-right: 10px;
+      color: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background-color: #111;
+      border-top: 1px solid #333;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        display: none;
+        background: #111;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        padding: 1rem;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+        font-size: 1.5rem;
+        color: white;
+        cursor: pointer;
+      }
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* ✨ Circle Name */
+    .circle-name {
+      width: 180px;
+      height: 180px;
+      margin: auto;
+      border-radius: 50%;
+      border: 4px solid transparent;
+      background: linear-gradient(#000, #000) padding-box,
+                  linear-gradient(135deg, #00ffff, #ff00ff, #ffff00) border-box;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: rotateBorder 5s linear infinite;
+      margin-bottom: 1.5rem;
+    }
+
+    .spark-name {
+      font-size: 1.4rem;
+      font-weight: bold;
+      background: linear-gradient(90deg, #00ffff, #ff00ff, #00ffcc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: animateGradient 5s infinite;
+    }
+
+    @keyframes rotateBorder {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🧭 NAV -->
+  <nav>
+    <div class="logo">Bangaaram.dev()</div>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <ul id="nav-links">
+      <li><a href="#home"><i class="fas fa-home icons"></i>Home</a></li>
+      <li><a href="#about"><i class="fas fa-user icons"></i>About</a></li>
+      <li><a href="#skills"><i class="fas fa-code icons"></i>Skills</a></li>
+      <li><a href="#projects"><i class="fas fa-laptop-code icons"></i>Projects</a></li>
+      <li><a href="#contact"><i class="fas fa-envelope icons"></i>Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- 🏠 HOME -->
+  <section class="hero" id="home" data-aos="fade-up">
+    <div class="circle-name">
+      <span class="spark-name">Aashritha</span>
+    </div>
+    <div class="typing" id="typing-text"></div>
+    <a href="resume.pdf" class="btn" download>📄 Download Resume</a>
+  </section>
+
+  <!-- 👩‍💻 ABOUT -->
+  <section class="section" id="about" data-aos="fade-right">
+    <h2>About Me</h2>
+    <p>
+      I'm a passionate and creative full-stack developer with a strong foundation in web technologies like HTML, CSS, JavaScript, React, and Node.js.
+      I love crafting immersive and responsive user experiences that are both visually stunning and functionally solid.
+    </p>
+    <br>
+    <p>
+      My strength lies in blending beautiful front-end design with powerful backend logic. Whether it's building sleek portfolio sites or dynamic full-stack applications, I give it all my heart ❤️.
+      Apart from coding, I'm obsessed with UI/UX design, micro-interactions, and learning new technologies. If there's code and coffee, I'm already in love ☕💻.
+    </p>
+  </section>
+
+  <!-- 🧠 SKILLS -->
+  <section class="section" id="skills" data-aos="fade-left">
+    <h2>Skills</h2>
+    <ul>
+      <li>🌐 HTML, CSS, JavaScript</li>
+      <li>⚛️ React, Node.js, Express</li>
+      
+    </ul>
+  </section>
+
+  <!-- 💼 PROJECTS -->
+  <section class="section" id="projects" data-aos="zoom-in-up">
+    <h2>Projects</h2>
+
+    <div class="card">
+      <h3>💻 Personal Portfolio Website</h3>
+      <p>
+        This website you're browsing now — built with love using HTML, CSS, and JavaScript, enhanced with scroll animations, typing effects, and glowing gradients.
+        It represents my style, personality, and passion for frontend design and interactive development.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>🌦️ Real-time Weather App</h3>
+      <p>
+        Built using OpenWeatherMap API, this web app fetches live weather data for any location.
+        It includes dynamic backgrounds based on weather, real-time temperature, humidity, and more.
+        Tech used: HTML, CSS, JavaScript, API integration.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>📝 Task Manager App</h3>
+      <p>
+        A full-stack task management tool built using React.js for frontend and Node + MongoDB for backend.
+        It allows users to add, edit, delete, and prioritize tasks. Includes dark mode and persistent storage.
+      </p>
+    </div>
+  </section>
+
+  <!-- 📩 CONTACT -->
+  <section class="section" id="contact" data-aos="fade-up">
+    <h2>Contact</h2>
+    <p>You can email me at: <strong>bangaaram@devmail.com</strong></p>
+    <p>
+      <i class="fab fa-github icons"></i> github.com/bangaaram <br>
+      <i class="fab fa-linkedin icons"></i> linkedin.com/in/bangaaram
+    </p>
+  </section>
+
+  <!-- 🧾 FOOTER -->
+  <footer>
+    <p>© 2025 Bangaaram.dev | Built with 💻 + ❤️</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    function toggleMenu() {
+      document.getElementById("nav-links").classList.toggle("show");
+    }
+
+    // Typing effect
+    const text = ["Web Developer 💻", "UI Designer 🎨", "React Wizard ⚛️", "Terminal Coder 👩‍💻"];
+    let count = 0;
+    let index = 0;
+    let currentText = "";
+    let letter = "";
+
+    (function type() {
+      if (count === text.length) count = 0;
+      currentText = text[count];
+      letter = currentText.slice(0, ++index);
+
+      document.getElementById("typing-text").textContent = letter;
+      if (letter.length === currentText.length) {
+        setTimeout(() => {
+          index = 0;
+          count++;
+          setTimeout(type, 500);
+        }, 1500);
+      } else {
+        setTimeout(type, 100);
+      }
+    })();
+  </script>
+</body>
+</html>

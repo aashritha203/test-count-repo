@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HotelBite - Order Food Online</title>
+
+  <style>
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff;
+      color: #333;
+    }
+
+    /* Shared Styles */
+    h1, h2 {
+      margin-bottom: 1rem;
+    }
+
+    button {
+      padding: 0.6rem 1.2rem;
+      border: none;
+      background: #ff4c4c;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    input {
+      padding: 0.6rem;
+      margin: 0.5rem 0;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    /* Navbar */
+    header {
+      background: #222;
+      color: white;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .menu-icon {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Login Page */
+    #loginPage {
+      height: 100vh;
+      display: flex;
+      background-size: cover;
+      justify-content: center;
+      align-items: center;
+      background-image:url("https://c4.wallpaperflare.com/wallpaper/806/588/859/galaxy-hotel-macau-cotai-china-star-hotel-5-desktop-hd-wallpapers-1920%C3%971200-wallpaper-preview.jpg");
+    }
+    .login-box {
+      background-image:url("white");
+      padding: 2rem;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+      COLOR:BLUE;
+    }
+
+    /* Hero */
+    .hero {
+      background: url("https://img.freepik.com/premium-photo/delicious-pizza-plate-with-diner-blurred-background_7023-1348.jpg");
+      padding: 6rem 2rem;
+      text-align: center;
+      color: white;
+    
+    }
+
+    /* Menu */
+    .menu {
+      padding: 3rem 2rem;
+      background-image:url("https://media.istockphoto.com/id/1505089344/photo/wooden-table-top-on-blur-kitchen-room-background-modern-contemporary-green-kitchen-room.jpg?s=612x612&w=0&k=20&c=sHJK5-7hawepcd2LNFvZUS9pC2vlKK0eUAMlQzsR5Vc=");
+      text-align: center;
+      color:blue
+    }
+
+    .menu-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .menu-item {
+      background: white;
+      padding: 1rem;
+      border-radius: 10px;
+      width: 250px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .menu-item img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    /* Order */
+    .order-section {
+      padding: 2rem;
+      background: #fff3cd;
+      text-align: center;
+    }
+
+    /* Footer */
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #333;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .menu-icon {
+        display: block;
+      }
+      .heading{
+        color:blue;
+        font-size:35px;
+      }
+
+      .menu-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Login Page -->
+  <div id="loginPage">
+    <div class="login-box">
+      <h1 class="heading">Login to HotelBite</h1>
+      <input type="text" id="username" placeholder="Username" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button onclick="login()">Login</button>
+    </div>
+  </div>
+
+  <!-- Main Site -->
+  <div id="mainSite" style="display: none;">
+    <header>
+      <nav class="navbar">
+        <div class="logo">HotelBite</div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#order">Order</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="menu-icon" onclick="toggleMenu()">☰</div>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <h1>Delicious Food, Delivered Fast</h1>
+      <p>Order your favorite meals with one click!</p>
+      <button onclick="scrollToMenu()">View Menu</button>
+    </section>
+
+    <section class="menu" id="menu">
+      <h2>Our Menu</h2>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <img src="https://safrescobaldistatic.blob.core.windows.net/media/2022/11/PIZZA-MARGHERITA.jpg" alt="Pizza">
+          <h3>Margherita Pizza</h3>
+          <p>₹299</p>
+          <button onclick="openOrder('Margherita Pizza', 299)">Order</button>
+        </div>
+        <div class="menu-item">
+          <img src="https://staticcookist.akamaized.net/wp-content/uploads/sites/22/2021/09/beef-burger.jpg?im=AspectCrop=(16,9);" alt="Burger">
+          <h3>Veg Burger</h3>
+          <p>₹149</p>
+          <button onclick="openOrder('Veg Burger', 149)">Order</button>
+        </div>
+        <div class="menu-item">
+          <img src="https://www.licious.in/blog/wp-content/uploads/2022/06/chicken-hyderabadi-biryani-01.jpg" alt="Biryani">
+          <h3>Chicken Biryani</h3>
+          <p>₹249</p>
+          <button onclick="openOrder('Chicken Biryani', 249)">Order</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="order-section" id="order">
+      <h2>Place Your Order</h2>
+      <div id="orderDetails"></div>
+    </section>
+
+    <footer id="contact">
+      <p>Contact us: +91 9876543210 | hotelbite@email.com</p>
+      <p>&copy; 2025 HotelBite</p>
+    </footer>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const navLinks = document.getElementById("navLinks");
+      navLinks.classList.toggle("show");
+    }
+
+    function scrollToMenu() {
+      document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openOrder(itemName, price) {
+      const orderSection = document.getElementById("orderDetails");
+      orderSection.innerHTML = `
+        <h3>You're ordering: ${itemName}</h3>
+        <p>Price: ₹${price}</p>
+        <form onsubmit="submitOrder(event)">
+          <input type="text" placeholder="Your Name" required />
+          <input type="text" placeholder="Address" required />
+          <input type="tel" placeholder="Phone Number" required />
+          <button type="submit">Confirm Order</button>
+        </form>
+      `;
+    }
+    
+
+    function submitOrder(e) {
+      e.preventDefault();
+      alert("Order placed successfully!");
+      document.getElementById("orderDetails").innerHTML = "";
+    }
+
+    function login() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+
+      if (user === "admin" && pass === "1234") {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("mainSite").style.display = "block";
+      } else {
+        alert("Invalid credentials. Try admin / 1234.");
+      }
+    }
+  </script>
+</body>
+</html>

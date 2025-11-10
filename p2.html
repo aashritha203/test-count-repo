@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Signup</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            display: flex;
+            width: 800px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            background-image: url('https://i.pinimg.com/474x/a5/96/44/a59644ebe7d3dc620daceebf2b182312.jpg');
+
+        }
+        .image-section {
+            width: 50%;
+        }
+        .image-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .form-section {
+            width: 50%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .hidden {
+            display: none;
+        }
+        input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button.google-btn {
+            background-color: #4285F4;
+        }
+        .logout-btn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background-color: #d9534f;
+        }
+        p {
+            text-align: center;
+        }
+        a {
+            color: #4CAF50;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="image-section">
+            <img src="https://thumbs.dreamstime.com/b/add-to-cart-internet-web-store-buy-online-e-commerce-concept-153472985.jpg" >
+            
+        </div>
+        <div class="form-section">
+            <div class="form-container" id="loginForm">
+                <h2>Sign In</h2>
+                <input type="email" placeholder="Email">
+                <input type="password" placeholder="Password">
+                <button>Sign In</button>
+                <button class="google-btn">Continue with Google</button>
+                <p>Don't have an account? <a href="#" onclick="showSignup()">Sign Up</a></p>
+            </div>
+            
+            <div class="form-container hidden" id="signupForm">
+                <h2>Sign Up</h2>
+                <input type="text" placeholder="Name">
+                <input type="email" placeholder="Email">
+                <input type="tel" placeholder="Phone Number">
+                <input type="password" placeholder="Password">
+                <button>Sign Up</button>
+                <button class="google-btn">Continue with Google</button>
+                <p>Already have an account? <a href="#" onclick="showLogin()">Sign In</a></p>
+                <button class="logout-btn">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSignup() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('signupForm').classList.remove('hidden');
+        }
+
+        function showLogin() {
+            document.getElementById('signupForm').classList.add('hidden');
+            document.getElementById('loginForm').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

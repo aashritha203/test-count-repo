@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amazon Clone - 3D Effects</title>
+  <style>
+    /* Reset & base styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #fff;
+      color: #131921;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Navbar */
+
+    .navbar {
+      background-color: #131921;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 60px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+    .navbar .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #FF9900;
+      margin-right: 20px;
+    }
+    .navbar nav {
+      display: flex;
+      flex: 1;
+    }
+    .navbar nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+    .navbar nav ul li {
+      position: relative;
+    }
+    .navbar nav ul li a {
+      padding: 10px 8px;
+      display: block;
+      font-weight: 600;
+      transition: color 0.3s ease;
+      border-radius: 4px;
+    }
+    .navbar nav ul li a:hover {
+      color: #FF9900;
+      background-color: rgba(255, 153, 0, 0.2);
+      cursor: pointer;
+    }
+
+    /* Dropdown menu */
+    .navbar nav ul li ul.dropdown {
+      position: absolute;
+      top: 40px;
+      left: 0;
+      background: white;
+      color: #131921;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+      border-radius: 6px;
+      display: none;
+      width: 180px;
+      z-index: 200;
+      padding: 10px 0;
+    }
+    .navbar nav ul li:hover ul.dropdown {
+      display: block;
+    }
+    .navbar nav ul li ul.dropdown li {
+      border-bottom: 1px solid #ddd;
+    }
+    .navbar nav ul li ul.dropdown li:last-child {
+      border-bottom: none;
+    }
+    .navbar nav ul li ul.dropdown li a {
+      padding: 8px 15px;
+      color: #131921;
+      font-weight: 500;
+    }
+    .navbar nav ul li ul.dropdown li a:hover {
+      background-color: #FF9900;
+      color: white;
+    }
+
+    /* Search Bar */
+    .search-bar {
+      display: flex;
+      align-items: center;
+      max-width: 600px;
+      width: 100%;
+      margin: 0 20px;
+      border-radius: 4px;
+      overflow: hidden;
+      flex: 1;
+    }
+    .search-bar input[type="text"] {
+      flex: 1;
+      padding: 10px 12px;
+      border: none;
+      font-size: 16px;
+    }
+    .search-bar button {
+      background-color: #febd69;
+      border: none;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    .search-bar button:hover {
+      background-color: #f3a847;
+    }
+
+    /* Main Product Grid */
+    .main {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 30px;
+    }
+
+    /* Product Card with 3D Hover Effect */
+    .product-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow:
+        0 4px 6px rgba(50, 50, 93, 0.11),
+        0 1px 3px rgba(0, 0, 0, 0.08);
+      padding: 20px;
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      cursor: pointer;
+      perspective: 500px; /* For subtle 3D */
+    }
+    .product-card:hover {
+      transform: translateZ(20px) scale(1.05);
+      box-shadow:
+        0 12px 24px rgba(50, 50, 93, 0.25),
+        0 8px 16px rgba(0, 0, 0, 0.22);
+    }
+    .product-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: contain;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover img {
+      transform: translateZ(30px) scale(1.1);
+    }
+    .product-info {
+      font-size: 14px;
+      line-height: 1.4;
+      min-height: 40px;
+    }
+    .product-title {
+      font-weight: 600;
+      color: #111;
+      margin-bottom: 8px;
+      min-height: 40px;
+    }
+    .product-price {
+      font-weight: 700;
+      color: #B12704;
+      margin-bottom: 10px;
+    }
+    .product-rating {
+      color: #ff9900;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .product-button {
+      background: #febd69;
+      border: none;
+      color: #111;
+      font-weight: 700;
+      padding: 10px 15px;
+      width: 100%;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .product-button:hover {
+      background: #f3a847;
+    }
+
+    /* Footer */
+    footer {
+      background: #232F3E;
+      color: #fff;
+      padding: 20px 0;
+      margin-top: 50px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px 20px;
+      }
+      .search-bar {
+        margin: 10px 0;
+        width: 100%;
+      }
+      .navbar nav ul {
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+      }
+      .main {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">Amazon</div>
+    <nav>
+      <ul>
+        <li><a href="#">All</a></li>
+        <li>
+          <a href="#">Departments ▾</a>
+          <ul class="dropdown">
+            <li><a href="#">Electronics</a></li>
+            <li><a href="#">Fashion</a></li>
+            <li><a href="#">Toys & Games</a></li>
+            <li><a href="#">Books</a></li>
+            <li><a href="#">Home & Kitchen</a></li>
+          </ul>
+        </li>
+        <li><a href="#">Today's Deals</a></li>
+        <li><a href="#">Customer Service</a></li>
+        <li><a href="#">Gift Cards</a></li>
+      </ul>
+    </nav>
+    <div class="search-bar">
+      <input type="text" placeholder="Search Amazon.in" />
+      <button>Search</button>
+    </div>
+  </header>
+
+  <!-- Main content - Product Grid -->
+  <main class="main">
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/71yEyq8Fl6L._AC_UY218_.jpg" alt="Apple iPhone 14" />
+      <div class="product-info">
+        <div class="product-title">Apple iPhone 14 (128 GB) - Blue</div>
+        <div class="product-rating">★★★★☆</div>
+        <div class="product-price">₹68,999</div>
+        <button class="product-button">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/61jK0mjIw9L._AC_UY218_.jpg" alt="Sony WH-1000XM4" />
+      <div class="product-info">
+        <div class="product-title">Sony WH-1000XM4 Wireless Headphones</div>
+        <div class="product-rating">★★★★★</div>
+        <div class="product-price">₹24,990</div>
+        <button class="product-button">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/71P6wG2qn-L._AC_UY218_.jpg" alt="Samsung QLED TV" />
+      <div class="product-info">
+        <div class="product-title">Samsung 43 inch QLED Smart TV</div>
+        <div class="product-rating">★★★★☆</div>
+        <div class="product-price">₹39,999</div>
+        <button class="product-button">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/81p53QOO86L._AC_UY218_.jpg" alt="Fitbit Versa 3" />
+      <div class="product-info">
+        <div class="product-title">Fitbit Versa 3 Health & Fitness Smartwatch</div>
+        <div class="product-rating">★★★★☆</div>
+        <div class="product-price">₹19,999</div>
+        <button class="product-button">Add to Cart</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Amazon Clone. All rights reserved.
+  </footer>
+
+  <script>
+    // You can add JS here for actual cart handling, search filtering, etc.
+    const buttons = document.querySelectorAll('.product-button');
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        alert('Added to Cart!');
+      });
+    });
+  </script>
+</body>
+</html>
